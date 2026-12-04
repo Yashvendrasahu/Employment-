@@ -1,4 +1,5 @@
 import React, { useEffect, useState, useCallback } from 'react';
+import { useNavigate } from 'react-router-dom';
 import {
   LayoutDashboard,
   Building2,
@@ -13,6 +14,7 @@ import {
   ExternalLink,
   Edit3,
   Trash2,
+  LogOut,
 } from 'lucide-react';
 import { DashboardShell, SidebarNavItem } from '../components/layout/DashboardShell.tsx';
 import { useAuth } from '../context/AuthContext.tsx';
@@ -40,6 +42,7 @@ const JOB_CATEGORIES = [
 ];
 
 export function CompanyDashboardPage() {
+  const navigate = useNavigate();
   const {
     notifications,
     unreadCount,
@@ -47,6 +50,7 @@ export function CompanyDashboardPage() {
     markAllNotificationsRead,
     refreshSession,
     showToast,
+    logout,
   } = useAuth();
 
   const [activeTab, setActiveTab] = useState('overview');
@@ -1404,6 +1408,26 @@ export function CompanyDashboardPage() {
                   <span className="font-semibold text-slate-900">Account Email:</span>{' '}
                   {profile?.email}
                 </p>
+              </div>
+
+              <div className="pt-4 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                <div>
+                  <h3 className="text-sm font-semibold text-slate-900">Sign Out of Account</h3>
+                  <p className="text-xs text-slate-500 mt-0.5">
+                    End your current employer session on this device and return to login.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    logout();
+                    navigate('/login');
+                  }}
+                  className="inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-semibold text-red-700 bg-red-50 hover:bg-red-100 border border-red-200 rounded-lg transition-colors cursor-pointer shrink-0"
+                >
+                  <LogOut className="w-4 h-4" />
+                  <span>Log Out</span>
+                </button>
               </div>
             </div>
           )}
